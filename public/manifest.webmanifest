@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "IDRISI PACKAGE — Office Suite",
+  "short_name": "IDRISI",
+  "description": "Your Complete Office Productivity Suite featuring Sheet, Doc, Present, Data, PDF, Notes, and AI Assistant.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0B162C",
+  "background_color": "#081020",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

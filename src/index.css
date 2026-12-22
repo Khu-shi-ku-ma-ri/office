@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --idrisi-accent: #c59b27;
+    --idrisi-accent-hover: #a8821d;
+    --idrisi-accent-soft: rgba(197, 155, 39, 0.14);
+    --idrisi-font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --idrisi-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --idrisi-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --idrisi-canvas: #eef1f6;
+    --idrisi-surface: #ffffff;
+    --idrisi-surface-alt: #f5f7fa;
+    --idrisi-chrome: #10203d;
+    --idrisi-chrome-border: rgba(255, 255, 255, 0.1);
+    --idrisi-border: #d5dce6;
+    --idrisi-text: #0f172a;
+    --idrisi-text-muted: #526074;
+  }
+
+  .dark {
+    --idrisi-accent: #d4af37;
+    --idrisi-accent-hover: #e5c454;
+    --idrisi-accent-soft: rgba(212, 175, 55, 0.16);
+    --idrisi-canvas: #081020;
+    --idrisi-surface: #101d35;
+    --idrisi-surface-alt: #162644;
+    --idrisi-chrome: #0b162c;
+    --idrisi-chrome-border: rgba(212, 175, 55, 0.16);
+    --idrisi-border: #1f3356;
+    --idrisi-text: #f1f5f9;
+    --idrisi-text-muted: #93a4be;
+  }
+
+  html[data-theme='blue'] {
+    --idrisi-accent: #3b82f6;
+    --idrisi-accent-hover: #60a5fa;
+    --idrisi-accent-soft: rgba(59, 130, 246, 0.16);
+    --idrisi-canvas: #091529;
+    --idrisi-surface: #0f2242;
+    --idrisi-surface-alt: #162d54;
+    --idrisi-chrome: #071224;
+    --idrisi-chrome-border: rgba(59, 130, 246, 0.22);
+    --idrisi-border: #1e3a66;
+    --idrisi-text: #eff6ff;
+    --idrisi-text-muted: #93c5fd;
+  }
+
+  html[data-theme='gold'] {
+    --idrisi-accent: #e0b84c;
+    --idrisi-accent-hover: #f2cf6c;
+    --idrisi-accent-soft: rgba(224, 184, 76, 0.18);
+    --idrisi-canvas: #0f0d0a;
+    --idrisi-surface: #1b1711;
+    --idrisi-surface-alt: #252017;
+    --idrisi-chrome: #13100b;
+    --idrisi-chrome-border: rgba(224, 184, 76, 0.26);
+    --idrisi-border: #3a3020;
+    --idrisi-text: #faf6eb;
+    --idrisi-text-muted: #c2b28a;
+  }
+
+  body {
+    font-family: var(--idrisi-font-ui);
+    background-color: var(--idrisi-canvas);
+    color: var(--idrisi-text);
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--idrisi-font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.idrisi-surface {
+  background-color: var(--idrisi-surface);
+  border-color: var(--idrisi-border);
+  color: var(--idrisi-text);
+}
+
+.idrisi-surface-alt {
+  background-color: var(--idrisi-surface-alt);
+  border-color: var(--idrisi-border);
+  color: var(--idrisi-text);
+}
+
+.idrisi-chrome {
+  background-color: var(--idrisi-chrome);
+  border-color: var(--idrisi-chrome-border);
+}
+
+.idrisi-border {
+  border-color: var(--idrisi-border);
+}
+
+.idrisi-muted {
+  color: var(--idrisi-text-muted);
+}
+
+.idrisi-accent-bg {
+  background-color: var(--idrisi-accent);
+  color: #091224;
+}
+
+.idrisi-accent-bg:hover {
+  background-color: var(--idrisi-accent-hover);
+}
+
+.idrisi-accent-text {
+  color: var(--idrisi-accent);
+}
+
+.idrisi-accent-soft {
+  background-color: var(--idrisi-accent-soft);
+}
+
+/* Custom slim scrollbars for desktop suite feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media print {
+  body {
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-area {
+    position: static !important;
+    overflow: visible !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+/* Rich text editor styling inside IDRISI DOC */
+.idrisi-doc-content {
+  outline: none;
+  min-height: 760px;
+}
+
+.idrisi-doc-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #0b162c;
+}
+
+.idrisi-doc-content h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #162a4d;
+}
+
+.idrisi-doc-content p {
+  margin-bottom: 0.7rem;
+  line-height: 1.65;
+}
+
+.idrisi-doc-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.idrisi-doc-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.idrisi-doc-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.idrisi-doc-content td,
+.idrisi-doc-content th {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.idrisi-doc-content th {
+  background-color: #eef2f7;
+  font-weight: 600;
+}
+
+.idrisi-doc-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0.75rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

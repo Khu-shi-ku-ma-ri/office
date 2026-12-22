@@ -1,0 +1,6 @@
+{
+  "name": "IDRISI PACKAGE",
+  "description": "Your Complete Office Productivity Suite featuring Sheet, Doc, Present, Data, PDF, Notes, and an integrated AI Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
